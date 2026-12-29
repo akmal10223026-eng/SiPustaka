@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SiPustaka — perpustakaan digital dan lini produk sirkulasi perpustakaan">
+  <title>SiPustaka</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="utility-bar">
+    <span>Jam layanan Senin–Jumat · 08.00–16.00 WIB</span>
+    <span id="utility-product">Memuat produk aktif…</span>
+  </div>
+  <header class="topbar">
+    <button class="brand" id="brand" type="button" aria-label="Ke beranda SiPustaka">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong id="brand-name">SiPustaka</strong><small>PERPUSTAKAAN DIGITAL</small></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navigasi utama"></nav>
+    <div class="session" id="session"></div>
+  </header>
+  <main class="shell">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow">Lini produk perpustakaan</p>
+        <h1 id="hero-title">Perpustakaan digital untuk belajar, riset, dan kolaborasi.</h1>
+        <p class="hero-text" id="hero-text">Temukan koleksi, pahami layanan sirkulasi, dan akses fitur sesuai produk SiPustaka yang aktif.</p>
+        <form class="hero-search" id="hero-search">
+          <label class="sr-only" for="hero-search-input">Cari judul atau pengarang</label>
+          <input id="hero-search-input" type="search" placeholder="Cari judul buku atau pengarang…">
+          <button class="btn btn-amber" type="submit">Katalog Online</button>
+        </form>
+        <div class="hero-actions">
+          <button class="btn btn-light" id="hero-catalog" type="button">Jelajahi katalog</button>
+          <button class="btn btn-ghost-light" id="hero-login" type="button">Login petugas / anggota</button>
+        </div>
+        <div class="policy-chips" id="policy-chips"></div>
+      </div>
+      <div class="hero-panel" aria-label="Ringkasan katalog dan akses digital">
+        <div class="bookshelf" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-access-grid">
+          <div class="hero-access"><strong>KATALOG</strong><small>Katalog Online</small></div>
+          <div class="hero-access"><strong>SIRKULASI</strong><small>Pinjam &amp; Kembali</small></div>
+          <div class="hero-access"><strong id="hero-third-access">LAYANAN</strong><small id="hero-third-access-label">Fitur Produk</small></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span id="stat-titles">–</span><small>Judul koleksi</small></div>
+          <div class="hero-stat"><span id="stat-available">–</span><small>Eksemplar tersedia</small></div>
+          <div class="hero-stat"><span id="stat-categories">–</span><small>Kategori</small></div>
+        </div>
+        <div class="feature-cloud" id="feature-cloud"></div>
+      </div>
+    </section>
+    <section class="view" id="view" aria-live="polite"></section>
+  </main>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">S</span><span><strong id="footer-brand-name">SiPustaka</strong><small>PERPUSTAKAAN DIGITAL</small></span></div>
+        <p>Pusat layanan katalog dan sirkulasi perpustakaan dari satu basis kode untuk produk Kampus dan Umum.</p>
+        <p>Jam layanan: Senin–Jumat, 08.00–16.00 WIB.</p>
+      </div>
+      <div>
+        <h3>TAUTAN CEPAT</h3>
+        <div class="footer-links">
+          <button type="button" data-footer-view="Beranda">Beranda</button>
+          <button type="button" data-footer-view="Katalog">Katalog Online</button>
+          <button type="button" data-footer-view="Login">Login</button>
+        </div>
+      </div>
+      <div>
+        <h3>LAYANAN AKTIF</h3>
+        <div class="footer-services" id="footer-services">Memuat layanan…</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© SiPustaka · Software Product Line sirkulasi perpustakaan</span>
+      <span id="footer-product">Memuat produk…</span>
+    </div>
+  </footer>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
