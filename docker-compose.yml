@@ -1,0 +1,44 @@
+services:
+  kampus:
+    build: .
+    image: sipustaka:latest
+    container_name: sipustaka-kampus
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PRODUCT_CONFIG: backend/config/products/kampus.json
+      PORT: 3000
+      DB_FILE: /app/data/kampus.db
+      BACKUP_DIR: /app/backups
+      APP_BASE_URL: ${APP_BASE_URL_KAMPUS:-http://localhost:3000}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+
+  umum:
+    image: sipustaka:latest
+    pull_policy: build
+    container_name: sipustaka-umum
+    restart: unless-stopped
+    depends_on:
+      - kampus
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PRODUCT_CONFIG: backend/config/products/umum.json
+      PORT: 3000
+      DB_FILE: /app/data/umum.db
+      BACKUP_DIR: /app/backups
+      APP_BASE_URL: ${APP_BASE_URL_UMUM:-http://localhost:3002}
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
