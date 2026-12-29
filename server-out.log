@@ -1,0 +1,10 @@
+
+> sipustaka-scaffolding@0.1.0 start:all
+> node scripts/start-all.js
+
+Dua produk berjalan: Kampus http://localhost:3000 | Umum http://localhost:3002
+Tekan Ctrl+C untuk menghentikan semuanya.
+SiPustaka kampus: http://localhost:3000 (database data/kampus.db)
+SiPustaka umum: http://localhost:3002 (database data/umum.db)
+SiPustaka Kampus di http://localhost:3000 (database: D:\Sipustaka\sipustaka-scaffolding\data\kampus.db)
+SiPustaka Umum di http://localhost:3002 (database: D:\Sipustaka\sipustaka-scaffolding\data\umum.db)

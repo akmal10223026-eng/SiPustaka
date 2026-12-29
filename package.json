@@ -1,0 +1,19 @@
+{
+  "name": "sipustaka-scaffolding",
+  "version": "0.1.0",
+  "description": "Website lini produk sirkulasi perpustakaan SiPustaka",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/src/server.js",
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark-katalog.js",
+    "seed:dummy": "node scripts/seed-dummy.js",
+    "start:kampus": "node scripts/start-product.js kampus",
+    "start:umum": "node scripts/start-product.js umum",
+    "start:all": "node scripts/start-all.js",
+    "backup": "node scripts/backup.js"
+  }
+}

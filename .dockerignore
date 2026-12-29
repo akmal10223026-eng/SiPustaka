@@ -1,0 +1,9 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+data/*.db
+backups
+node_modules
+*.log

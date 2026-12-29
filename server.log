@@ -1,0 +1,5 @@
+
+> sipustaka-scaffolding@0.1.0 start
+> node --env-file-if-exists=.env backend/src/server.js
+
+SiPustaka Kampus di http://localhost:3000 (database: D:\Sipustaka\sipustaka-scaffolding\data\kampus.db)

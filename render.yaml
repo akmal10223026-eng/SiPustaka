@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: sipustaka-kampus
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRODUCT_CONFIG
+        value: backend/config/products/kampus.json
+      - key: PETUGAS_PASSWORD
+        sync: false
+      - key: ANGGOTA_PASSWORD
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+  - type: web
+    name: sipustaka-umum
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRODUCT_CONFIG
+        value: backend/config/products/umum.json
+      - key: PETUGAS_PASSWORD
+        sync: false
+      - key: ANGGOTA_PASSWORD
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
