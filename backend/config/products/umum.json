@@ -1,0 +1,18 @@
+{
+  "id": "umum",
+  "name": "SiPustaka Umum",
+  "features": [
+    "katalog",
+    "keanggotaan",
+    "peminjaman",
+    "pengembalian",
+    "pinjamMandiri",
+    "kebijakanPanjang",
+    "perpanjangan",
+    "portalAnggota",
+    "reservasi",
+    "sanksi",
+    "suspensi",
+    "statistik"
+  ]
+}

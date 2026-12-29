@@ -1,0 +1,27 @@
+{
+  "id": "kampus",
+  "name": "SiPustaka Kampus",
+  "features": [
+    "katalog",
+    "keanggotaan",
+    "peminjaman",
+    "pengembalian",
+    "pinjamMandiri",
+    "kebijakanReguler",
+    "perpanjangan",
+    "sanksi",
+    "dendaKeterlambatan",
+    "gantiBuku",
+    "penagihan",
+    "bebasPinjam",
+    "statistik"
+  ],
+  "params": {
+    "finePerDay": 1000,
+    "lostMultiplier": 5,
+    "damagedHeavyMultiplier": 5,
+    "damagedMediumMultiplier": 2,
+    "damagedLightMaxMultiplier": 1,
+    "memberEmailDomain": "student.sttcipasung.ac.id"
+  }
+}
