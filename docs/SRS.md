@@ -20,6 +20,7 @@
 | 1.2 | 27 Desember 2026 | Produk Dasar dihapus dan layanannya disatukan ke Umum; email login dibedakan per produk; hapus anggota dengan anonimisasi riwayat. | Perlu persetujuan kelompok/dosen |
 | 1.3 | 27 Desember 2026 | Reservasi kedaluwarsa 3 hari, verifikasi email, lupa kata sandi, akun petugas pribadi admin/petugas, sampul ISBN dan pagination katalog, audit log, backup otomatis, Docker sebagai opsi tambahan. | Perlu persetujuan kelompok/dosen |
 | 1.4 | 29 Desember 2026 | Deploy diarahkan ke Railway: dua service dari satu repository dengan volume persisten per produk; petugas dapat menandai email anggota terverifikasi secara manual bila pengiriman email verifikasi belum dikonfigurasi. | Perlu persetujuan kelompok/dosen |
+| 1.5 | 29 Desember 2026 | Deploy publik selesai di Railway dari repository GitHub `akmal10223026-eng/SiPustaka`; tautan Kampus dan Umum dicatat di lampiran, masing-masing service memakai volume persisten sendiri (`/app/data`) dan database SQLite terpisah. | Tautan terverifikasi 29 Desember 2026 |
 
 ## 1. Pendahuluan
 
@@ -378,7 +379,7 @@ Fitur: Konfigurasi tidak valid (FR-CFG-02)
 | NFR-05 | Integritas data | Uang bilangan bulat rupiah dan perhitungan denda dilakukan server. | Uji otomatis. |
 | NFR-06 | Pemeliharaan | Runtime tidak bergantung pada pustaka pihak ketiga; frontend tanpa langkah build. | Tinjauan `package.json`. |
 | NFR-07 | Pengujian | Kebutuhan Must dan revisi penting mempunyai uji otomatis; `npm test` harus lulus. | Pengujian otomatis proyek. |
-| NFR-08 | Keamanan deploy | Produk yang di-deploy diakses lewat HTTPS dan secret production diatur di hosting. | Belum terverifikasi sampai deploy publik dilakukan. |
+| NFR-08 | Keamanan deploy | Produk yang di-deploy diakses lewat HTTPS dan secret production diatur di hosting. | Terverifikasi 29 Desember 2026: kedua produk live lewat HTTPS di Railway. |
 | NFR-09 | Keamanan kata sandi | Kata sandi disimpan sebagai hash scrypt dengan salt; token email/reset disimpan sebagai hash. | Uji otomatis/tinjauan kode. |
 | NFR-10 | Aksesibilitas | Beranda dan layar aplikasi responsif, dapat dinavigasi keyboard, fokus terlihat, dan teks kontras terbaca. | Pemeriksaan tampilan. |
 | NFR-11 | Ketersediaan data | Database dan backup berada pada penyimpanan persisten; backup retensi 7 per produk. | Pemeriksaan folder/volume dan daftar backup. |
@@ -462,7 +463,7 @@ Pengujian otomatis berada pada `test/scaffolding.test.js` dan dijalankan dengan 
 | Akun/akses | Wajib | FR-USR-01–08 | Kampus, Umum | Uji login email, kata sandi, verifikasi/reset, akun petugas |
 | Konfigurasi | Wajib | FR-CFG-01–03 | Kampus, Umum | Uji dua konfigurasi valid dan C1 |
 | Data/audit/backup | Wajib | FR-DAT-01–03, FR-AUD-01 | Kampus, Umum | Uji persistensi, audit, backup |
-| Deploy/Docker | Opsi | FR-DEP-01, NFR-08, NFR-12 | Kampus, Umum | Uji jalan lokal/Docker; HTTPS menunggu deploy |
+| Deploy/Docker | Opsi | FR-DEP-01, NFR-08, NFR-12 | Kampus, Umum | Uji jalan lokal/Docker dan deploy publik Railway terverifikasi HTTPS |
 
 ## 10. Teknologi dan cara variabilitas diwujudkan
 
@@ -511,7 +512,7 @@ Contoh konfigurasi Kampus:
 ## 11. Batasan, risiko, dan pekerjaan sebelum pengumpulan
 
 - Revisi yang berbeda dari SRS awal perlu persetujuan kelompok/dosen.
-- Deploy publik HTTPS, secret production, persistensi SQLite hosting, dan benchmark cloud belum terverifikasi.
+- Deploy publik HTTPS dan persistensi SQLite hosting sudah terverifikasi 29 Desember 2026 (dua service Railway, volume persisten per produk); benchmark cloud belum dilakukan. Kata sandi petugas publik wajib diganti dari kata sandi demo database salinan laptop sebelum demo/pengumpulan.
 - Email verifikasi/reset nyata memerlukan konfigurasi Resend dan domain pengirim.
 - Sampul Open Library bergantung pada ketersediaan layanan dan kecocokan ISBN/judul; fallback CSS tetap disediakan.
 - Sesi login disimpan di memori server dan hilang saat server dimulai ulang.
@@ -542,6 +543,7 @@ Contoh konfigurasi Kampus:
 - Elsa Hendrayani, 10223118
 - Rahma Laila Rasyid, 10223014
 - Nama institusi/program studi/mata kuliah/dosen bila format sampul tugas memerlukannya: [diisi kelompok]
-- Tautan deploy Kampus: [diisi setelah deploy]
-- Tautan deploy Umum: [diisi setelah deploy]
+- Tautan deploy Kampus: https://sipustaka-kampus-production.up.railway.app
+- Tautan deploy Umum: https://sipustaka-umum-production.up.railway.app
+- Repository: https://github.com/akmal10223026-eng/SiPustaka
 - Persetujuan revisi oleh kelompok/dosen: [belum dicatat]
