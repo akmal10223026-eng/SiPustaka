@@ -393,7 +393,7 @@ Fitur: Konfigurasi tidak valid (FR-CFG-02)
 |---|---|---|---|
 | Beranda | Semua | Inti | Identitas produk, pencarian, akses cepat, layanan, koleksi unggulan, informasi layanan, pengumuman |
 | Katalog | Semua | Inti | Kartu buku/sampul, pencarian, kategori, filter tersedia, urutan, pagination, status stok |
-| Login | Anggota, petugas | Inti | Email/nama pengguna, kata sandi, lupa kata sandi, kirim ulang verifikasi |
+| Login | Anggota, petugas | Inti | Email/nama pengguna, kata sandi, petunjuk hubungi petugas untuk reset kata sandi/verifikasi email selama pengiriman email belum dikonfigurasi; ganti kata sandi sendiri tersedia setelah login di Pinjaman Saya |
 | Pinjaman Saya | Anggota | Pinjam Mandiri/Portal | Pengajuan, pinjaman, denda, reservasi Umum, verifikasi, ganti kata sandi |
 | Sirkulasi | Petugas | Inti | Antrean pengajuan, serahkan buku, pinjam langsung, kembali, perpanjang, hilang/rusak |
 | Anggota | Petugas | Keanggotaan | Daftar/daftar anggota, email, kata sandi, bebas pinjam, hapus anggota |

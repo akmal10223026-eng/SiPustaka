@@ -889,24 +889,7 @@ function loginView() {
         go(role === 'anggota' ? 'Pinjaman Saya' : 'Sirkulasi');
       } catch (error) { toast(error.message, 'error'); }
     }),
-    el('div', { className: 'panel', style: 'margin-top:18px' }, [
-      el('h3', { text: 'Lupa kata sandi?' }),
-      el('p', { text: 'Masukkan email akunmu. Tautan reset berlaku 1 jam dan hanya dapat dipakai sekali.' }),
-      form([
-        field('Email', input('email', 'nama@gmail.com', 'email')),
-      ], 'Kirim tautan reset', async (values) => {
-        const result = await act('password/forgot', values, 'Jika email terdaftar, tautan reset sudah diproses.');
-        if (result?.previewUrl) toast(`Mode lokal: ${result.previewUrl}`);
-        if (result?.message) toast(result.message, 'error');
-      }),
-      el('h3', { text: 'Belum menerima verifikasi email?' }),
-      form([
-        field('Email', input('email', 'nama@gmail.com', 'email')),
-      ], 'Kirim ulang verifikasi', async (values) => {
-        const result = await act('email/resend', values, 'Permintaan verifikasi diproses.');
-        if (result?.previewUrl) toast(`Mode lokal: ${result.previewUrl}`);
-      }),
-    ]),
+    el('div', { className: 'notice notice-info', style: 'margin-top:18px', text: 'Lupa kata sandi atau email belum terverifikasi? Hubungi petugas perpustakaan untuk reset kata sandi dan verifikasi email. Setelah login, kata sandi dapat diganti sendiri di Pinjaman Saya.' }),
     product.showDemoCredentials && el('div', { className: 'notice notice-info', style: 'margin-top:16px', text: 'Akun demo lokal: anggota andi@student.sttcipasung.ac.id / anggota123 dan petugas (admin) / petugas123. Kata sandi ini hanya untuk demo lokal.' }),
   ]);
   return [node];
