@@ -37,6 +37,11 @@ npm run start:all
 
 Deploy publik diarahkan ke **Railway**: dua service (`sipustaka-kampus` dan `sipustaka-umum`) dari satu repository, masing-masing dengan volume persisten untuk database SQLite. Panduan lengkapnya ada di `docs/deploy-railway.md`.
 
+Link produk yang sudah live:
+
+- SiPustaka Kampus: https://sipustaka-kampus-production.up.railway.app
+- SiPustaka Umum: https://sipustaka-umum-production.up.railway.app
+
 Alternatif menjalankan lokal dengan Docker (Kampus dan Umum sekaligus):
 
 ```powershell
