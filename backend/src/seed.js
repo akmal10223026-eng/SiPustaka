@@ -45,6 +45,8 @@ const DUMMY_BOOKS = [
   ['B38', 'Jurnal Sistem Informasi Vol. 12', 'Redaksi Jurnal Sistem Informasi', 'jurnal', 1, 60000, 'Teknologi'],
   ['B39', 'Skripsi: Sistem Informasi Perpustakaan', 'Mahasiswa Informatika', 'skripsi', 1, 0, 'Referensi'],
   ['B40', 'Majalah Teknologi Edisi 2026', 'Redaksi Majalah Teknologi', 'majalah', 2, 55000, 'Teknologi'],
+  ['B41', 'Sapiens: Riwayat Singkat Umat Manusia', 'Yuval Noah Harari', 'buku', 1, 135000, 'Sastra'],
+  ['B42', 'Clean Code', 'Robert C. Martin', 'buku', 1, 165000, 'Teknologi'],
 ].map(([id, title, author, type, copies, price, category]) => {
   const isbn = ISBN[id] || null;
   return { id, title, author, type, copies, price, category, isbn,

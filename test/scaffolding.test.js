@@ -504,7 +504,7 @@ test('pagination katalog, sampul ISBN, audit log, dan backup', async (t) => {
   const { req } = await startApp(t, 'kampus', { backupRoot });
   const page = await req('/api/books?page=2&pageSize=12&sort=judul');
   assert.strictEqual(page.body.items.length, 12);
-  assert.strictEqual(page.body.total, 40);
+  assert.strictEqual(page.body.total, 42);
   assert.strictEqual(page.body.totalPages, 4);
   const atomic = await req('/api/books?q=Atomic%20Habits');
   assert.strictEqual(atomic.body[0].isbn, '9780735211292');
