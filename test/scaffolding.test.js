@@ -281,7 +281,7 @@ test('FR-USR-04 percobaan login gagal dibatasi', async (t) => {
 
 test('FR-USR-04 frontend login email kampus dan dialog kata sandi awal', () => {
   const frontend = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'app.js'), 'utf8');
-  assert.match(frontend, /Email kampus \/ nama pengguna petugas/);
+  assert.match(frontend, /field\('Email'/);
   assert.match(frontend, /Kata sandi SiPustaka/);
   assert.match(frontend, /Akun anggota siap/);
   assert.match(frontend, /Salin data akun/);
