@@ -574,7 +574,7 @@ async function homeView() {
 
 
 async function circulationView() {
-  const [members, bookPage, loans, borrowRequests] = await Promise.all([api('members'), api('books?page=1&pageSize=100&sort=judul'), api('loans'), api('borrow-requests')]);
+  const [members, bookPage, loans, borrowRequests, reservations] = await Promise.all([api('members'), api('books?page=1&pageSize=100&sort=judul'), api('loans'), api('borrow-requests'), has('reservasi') ? api('reservations') : Promise.resolve([])]);
   const books = bookPage.items;
   const memberOptions = members.map((m) => [m.id, `${m.name} · ${m.email || '-'}${m.clearedAt ? ' (bebas pinjam)' : ''}`]);
   const bookOptions = books.map((b) => [
@@ -605,6 +605,10 @@ async function circulationView() {
         button('Batalkan', 'btn-danger btn-small', () => act(`borrow-requests/${request.id}/cancel`, {}, 'Pengajuan dibatalkan.')),
       ]),
     ])),
+    el('div', { style: 'height:18px' }),
+    has('reservasi') && el('div', { style: 'height:18px' }),
+    has('reservasi') && sectionHead('Reservasi', `${reservations.length} antrean reservasi anggota.`),
+    has('reservasi') && table(['Anggota', 'Judul', 'Tanggal reservasi', 'Berlaku sampai', 'Status'], reservations.map((r) => [r.memberName, r.title, r.reservedAt, r.expiresAt, badge(r.status === 'active' ? 'Aktif' : r.status, r.status === 'active' ? 'warn' : 'ok')])),
     el('div', { style: 'height:18px' }),
     sectionHead('Pinjaman aktif', `${loans.length} pinjaman sedang berjalan.`),
     table(['Anggota', 'Judul', 'Pinjam', 'Jatuh tempo', 'Status', 'Aksi'], loans.map((loan) => [

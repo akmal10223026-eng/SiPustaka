@@ -422,6 +422,7 @@ function createApp(product, { state, dbFile, today, sessionTtlMs = DEFAULT_SESSI
       log(user, 'ganti-kata-sandi-sendiri', 'member', user.memberId, member.name);
       return { ok: true };
     },
+    'GET /api/reservations': staff(() => lib.allReservations().map((r) => lib.describe(r))),
     'POST /api/reservations': ({ req, body }) => {
       lib.need('reservasi');
       const user = auth(req, 'anggota');

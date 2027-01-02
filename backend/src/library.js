@@ -84,6 +84,7 @@ class Library {
     return this.p.has('reservasi') ? this.activeReservations({ bookId }) : [];
   }
 
+  allReservations() { return [...this.s.reservations].sort((a,b)=>String(b.reservedAt).localeCompare(String(a.reservedAt))); }
   pendingRequests(filter = {}) {
     return this.s.borrowRequests.filter((r) => r.status === 'pending'
       && r.expiresAt >= this.today()
