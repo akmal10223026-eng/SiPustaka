@@ -883,10 +883,9 @@ async function myLoansView() {
 function loginView() {
   const node = el('div', { className: 'login-wrap panel' }, [
     el('h2', { text: 'Login SiPustaka' }),
-    el('p', { text: product.memberEmailDomain ? `Anggota masuk memakai email kampus @${product.memberEmailDomain} dan kata sandi SiPustaka. Petugas memakai nama pengguna petugas.` : 'Anggota masuk memakai email pribadi, misalnya Gmail atau Yahoo, dan kata sandi SiPustaka. Petugas memakai nama pengguna petugas.' }),
     form([
-      field(product.memberEmailDomain ? 'Email kampus / nama pengguna petugas' : 'Email / nama pengguna petugas', input('email', product.memberEmailDomain ? `nama@${product.memberEmailDomain}` : 'nama@gmail.com', 'text')),
-      field('Kata sandi SiPustaka', input('password', 'Kata sandi SiPustaka', 'password')),
+      field('Email', input('email', product.memberEmailDomain ? `nama@${product.memberEmailDomain}` : 'nama@gmail.com', 'text')),
+      field('Kata sandi', input('password', 'Kata sandi SiPustaka', 'password')),
     ], 'Login', async (values) => {
       try {
         const result = await api('login', values);
