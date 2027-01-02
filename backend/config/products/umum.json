@@ -13,6 +13,13 @@
     "reservasi",
     "sanksi",
     "suspensi",
-    "statistik"
-  ]
+    "statistik",
+    "gantiBuku"
+  ],
+  "params": {
+    "lostMultiplier": 5,
+    "damagedHeavyMultiplier": 5,
+    "damagedMediumMultiplier": 2,
+    "damagedLightMaxMultiplier": 1
+  }
 }
