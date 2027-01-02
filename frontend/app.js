@@ -835,7 +835,7 @@ async function statsView() {
 async function myLoansView() {
   const me = await api('me');
   return [
-    sectionHead(`Halo, ${me.member.name}`, `${me.member.email || ''}. Di sini kamu dapat melihat pengajuan, pinjaman, denda, dan reservasi.`),
+    sectionHead(`Halo, ${me.member.name}`, `${me.member.email || ''}. Di sini kamu dapat melihat pengajuan, pinjaman${has('dendaKeterlambatan') || has('gantiBuku') ? ', denda' : ''}${has('reservasi') ? ', dan reservasi' : ''}.`),
     me.member.clearedAt ? el('div', { className: 'notice notice-info', text: `Kamu sudah bebas pinjam sejak ${me.member.clearedAt}. Peminjaman baru tidak dapat dilakukan.` }) : null,
     me.member.suspendedUntil && me.member.suspendedUntil >= today()
       ? el('div', { className: 'notice notice-warn', text: `Akunmu diskors sampai ${me.member.suspendedUntil}.` }) : null,
