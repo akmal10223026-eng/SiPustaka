@@ -408,9 +408,18 @@ class Library {
     }
 
     const lateDays = this.applyLateness(loan);
-    const fine = this.addFine(loan, tariff.kind, amount, {
-      condition, note: cleanNote, basePrice: book.price, multiplier: tariff.multiplier,
-    });
+    let fine = null;
+    if (this.p.has('suspensi') && !this.p.has('dendaKeterlambatan')) {
+      const m = this.member(loan.memberId);
+      const days = condition === 'hilang' || condition === 'rusak-berat' ? 30 : condition === 'rusak-sedang' ? 14 : 7;
+      const from = m.suspendedUntil && m.suspendedUntil > this.today() ? m.suspendedUntil : this.today();
+      m.suspendedUntil = addDays(from, days);
+      amount = 0;
+    } else {
+      fine = this.addFine(loan, tariff.kind, amount, {
+        condition, note: cleanNote, basePrice: book.price, multiplier: tariff.multiplier,
+      });
+    }
     loan.returnedAt = this.today();
     loan.lost = condition === 'hilang';
     loan.condition = condition;

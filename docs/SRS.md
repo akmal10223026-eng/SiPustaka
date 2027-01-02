@@ -21,7 +21,7 @@
 | 1.3 | 27 Desember 2026 | Reservasi kedaluwarsa 3 hari, verifikasi email, lupa kata sandi, akun petugas pribadi admin/petugas, sampul ISBN dan pagination katalog, audit log, backup otomatis, Docker sebagai opsi tambahan. | Perlu persetujuan kelompok/dosen |
 | 1.4 | 29 Desember 2026 | Deploy diarahkan ke Railway: dua service dari satu repository dengan volume persisten per produk; petugas dapat menandai email anggota terverifikasi secara manual bila pengiriman email verifikasi belum dikonfigurasi. | Perlu persetujuan kelompok/dosen |
 | 1.5 | 29 Desember 2026 | Deploy publik selesai di Railway dari repository GitHub `akmal10223026-eng/SiPustaka`; tautan Kampus dan Umum dicatat di lampiran, masing-masing service memakai volume persisten sendiri (`/app/data`) dan database SQLite terpisah. | Tautan terverifikasi 29 Desember 2026 |
-| 1.7 | 2 Januari 2027 | Ganti buku hilang/rusak berlaku di Kampus dan Umum agar adil; denda keterlambatan dan penagihan tetap hanya Kampus, skors tetap hanya Umum. | Perlu persetujuan kelompok/dosen |
+| 1.7 | 2 Januari 2027 | Ganti buku hilang/rusak dicatat di Kampus dan Umum dengan sanksi berbeda: Kampus tarif uang, Umum skors dan penggantian eksemplar fisik; denda keterlambatan dan penagihan tetap hanya Kampus, skors tetap hanya Umum. | Perlu persetujuan kelompok/dosen |
 | 1.6 | 2 Januari 2027 | Formulir lupa kata sandi dan kirim ulang verifikasi dihapus karena pengiriman email belum dikonfigurasi, diganti arahan menghubungi petugas di +62 822-9553-3585; antrean reservasi tampil untuk petugas di Sirkulasi; petugas dapat mengganti kata sandi sendiri; status bebas pinjam tampil ke anggota; bagian denda tidak tampil pada produk tanpa fitur denda. | Perlu persetujuan kelompok/dosen |
 
 ## 1. Pendahuluan
