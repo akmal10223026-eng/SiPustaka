@@ -167,7 +167,7 @@ function createApp(product, { state, dbFile, today, sessionTtlMs = DEFAULT_SESSI
   function requireVerifiedMember(user) {
     const account = getAccountByMemberId(db, user.memberId);
     if (account && !account.emailVerifiedAt) {
-      throw new RuleError('Email belum terverifikasi. Buka tautan verifikasi atau minta kirim ulang dari menu Pinjaman Saya.', 403);
+      throw new RuleError('Email belum terverifikasi. Hubungi petugas perpustakaan di +62 822-9553-3585 untuk verifikasi email.', 403);
     }
   }
   function baseUrl(req) {
@@ -404,11 +404,13 @@ function createApp(product, { state, dbFile, today, sessionTtlMs = DEFAULT_SESSI
       };
     },
     'POST /api/me/password': ({ req, body }) => {
-      const user = auth(req, 'anggota');
-      const member = lib.member(user.memberId);
-      const account = getAccountByMemberId(db, user.memberId);
-      if (!account) throw new RuleError('Akun anggota tidak ditemukan', 404);
-      const identifier = account.email || member.email || account.username;
+      const user = auth(req, 'anggota', 'petugas');
+      const account = user.role === 'petugas'
+        ? getAccountByUsername(db, user.username)
+        : getAccountByMemberId(db, user.memberId);
+      if (!account) throw new RuleError('Akun tidak ditemukan', 404);
+      const member = user.role === 'anggota' ? lib.member(user.memberId) : null;
+      const identifier = account.email || member?.email || account.username;
       if (!findAccount(db, identifier, body.currentPassword)) {
         throw new RuleError('Kata sandi saat ini salah', 401);
       }
@@ -416,10 +418,13 @@ function createApp(product, { state, dbFile, today, sessionTtlMs = DEFAULT_SESSI
       initialPassword(body.newPassword);
       saveAccount(db, {
         username: account.username, password: body.newPassword,
-        role: 'anggota', memberId: user.memberId, email: account.email || member.email || null,
+        role: account.role, memberId: account.memberId || null,
+        email: account.email || member?.email || null,
+        name: account.name || null, staffRole: account.staffRole || null,
+        active: account.active,
       });
-      revokeMemberSessions(user.memberId, bearerToken(req));
-      log(user, 'ganti-kata-sandi-sendiri', 'member', user.memberId, member.name);
+      if (user.role === 'anggota') revokeMemberSessions(user.memberId, bearerToken(req));
+      log(user, 'ganti-kata-sandi-sendiri', account.role, account.username, account.name || member?.name || account.username);
       return { ok: true };
     },
     'GET /api/reservations': staff(() => lib.allReservations().map((r) => lib.describe(r))),

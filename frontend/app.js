@@ -607,8 +607,18 @@ async function circulationView() {
     ])),
     el('div', { style: 'height:18px' }),
     has('reservasi') && el('div', { style: 'height:18px' }),
-    has('reservasi') && sectionHead('Reservasi', `${reservations.length} antrean reservasi anggota.`),
-    has('reservasi') && table(['Anggota', 'Judul', 'Tanggal reservasi', 'Berlaku sampai', 'Status'], reservations.map((r) => [r.memberName, r.title, r.reservedAt, r.expiresAt, badge(r.status === 'active' ? 'Aktif' : r.status, r.status === 'active' ? 'warn' : 'ok')])),
+    has('reservasi') && sectionHead('Reservasi', `${reservations.filter((r) => r.status === 'active').length} antrean reservasi aktif.`),
+    has('reservasi') && table(['Anggota', 'Judul', 'Tanggal reservasi', 'Berlaku sampai', 'Status'], reservations.map((r) => [r.memberName, r.title, r.createdAt, r.expiresAt, r.status === 'active' ? badge('Aktif', 'warn') : r.status === 'cancelled' ? badge('Dibatalkan', 'info') : badge('Kedaluwarsa', 'bad')])),
+    el('div', { style: 'height:18px' }),
+    el('div', { className: 'panel' }, [
+      el('h3', { text: 'Ganti kata sandi petugas' }),
+      el('p', { text: 'Buat kata sandi sendiri yang mudah kamu ingat, minimal 8 karakter.' }),
+      form([
+        field('Kata sandi saat ini', input('currentPassword', 'Kata sandi saat ini', 'password')),
+        field('Kata sandi baru', input('newPassword', 'Minimal 8 karakter', 'text')),
+        field('Ulangi kata sandi baru', input('confirmPassword', 'Ulangi kata sandi baru', 'text')),
+      ], 'Simpan kata sandi baru', (values) => act('me/password', values, 'Kata sandi berhasil diganti.')),
+    ]),
     el('div', { style: 'height:18px' }),
     sectionHead('Pinjaman aktif', `${loans.length} pinjaman sedang berjalan.`),
     table(['Anggota', 'Judul', 'Pinjam', 'Jatuh tempo', 'Status', 'Aksi'], loans.map((loan) => [
@@ -826,14 +836,12 @@ async function myLoansView() {
   const me = await api('me');
   return [
     sectionHead(`Halo, ${me.member.name}`, `${me.member.email || ''}. Di sini kamu dapat melihat pengajuan, pinjaman, denda, dan reservasi.`),
+    me.member.clearedAt ? el('div', { className: 'notice notice-info', text: `Kamu sudah bebas pinjam sejak ${me.member.clearedAt}. Peminjaman baru tidak dapat dilakukan.` }) : null,
     me.member.suspendedUntil && me.member.suspendedUntil >= today()
       ? el('div', { className: 'notice notice-warn', text: `Akunmu diskors sampai ${me.member.suspendedUntil}.` }) : null,
     !me.member.emailVerified && el('div', { className: 'notice notice-warn' }, [
       el('span', { text: 'Emailmu belum terverifikasi. Kamu tetap bisa login, tetapi pinjam mandiri dan reservasi menunggu verifikasi. ' }),
-      button('Kirim ulang verifikasi', 'btn-amber btn-small', async () => {
-        const result = await act('email/resend', {}, 'Permintaan verifikasi diproses.');
-        if (result?.previewUrl) toast(`Mode lokal: ${result.previewUrl}`);
-      }),
+      el('span', { text: 'Hubungi petugas perpustakaan di +62 822-9553-3585 untuk verifikasi email.' }),
     ]),
     el('h3', { text: 'Pengajuan pinjam mandiri' }),
     table(['Judul', 'Diajukan', 'Ambil sebelum', 'Status', 'Aksi'], (me.borrowRequests || []).map((request) => [
@@ -848,8 +856,8 @@ async function myLoansView() {
       isOverdue(loan) ? badge('Terlambat', 'bad') : badge('Aktif', 'ok'),
       has('perpanjangan') && button('Perpanjang', 'btn-soft btn-small', () => act(`loans/${loan.id}/renew`, {}, 'Pinjaman berhasil diperpanjang.')),
     ])),
-    el('h3', { text: 'Denda belum lunas' }),
-    table(['Judul', 'Jenis', 'Kondisi', 'Keterangan', 'Perhitungan', 'Jumlah'], me.fines.map((fine) => [
+    (has('dendaKeterlambatan') || has('gantiBuku')) && el('h3', { text: 'Denda belum lunas' }),
+    (has('dendaKeterlambatan') || has('gantiBuku')) && table(['Judul', 'Jenis', 'Kondisi', 'Keterangan', 'Perhitungan', 'Jumlah'], me.fines.map((fine) => [
       fine.title, fine.kind, CONDITION_LABELS[fine.condition] || '-', fine.note || '-', fineCalculation(fine), rupiah(fine.amount),
     ])),
     el('div', { className: 'panel' }, [

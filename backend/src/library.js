@@ -84,7 +84,7 @@ class Library {
     return this.p.has('reservasi') ? this.activeReservations({ bookId }) : [];
   }
 
-  allReservations() { return [...this.s.reservations].sort((a,b)=>String(b.reservedAt).localeCompare(String(a.reservedAt))); }
+  allReservations() { return [...this.s.reservations].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))); }
   pendingRequests(filter = {}) {
     return this.s.borrowRequests.filter((r) => r.status === 'pending'
       && r.expiresAt >= this.today()
@@ -192,7 +192,8 @@ class Library {
     }
     const hasHistory = this.s.loans.some((l) => l.memberId === id)
       || this.s.fines.some((f) => f.memberId === id)
-      || (this.s.borrowRequests || []).some((r) => r.memberId === id);
+      || (this.s.borrowRequests || []).some((r) => r.memberId === id)
+      || (this.s.reservations || []).some((r) => r.memberId === id);
     if (hasHistory) {
       // Riwayat transaksi dipertahankan untuk audit, tetapi identitas dan
       // akses login anggota dihapus.
@@ -473,7 +474,7 @@ class Library {
     const book = this.book(loan.bookId);
     const extra = row.createdAt && row.expiresAt !== undefined && 'status' in row
       ? { status: this.reservationStatus(row), expiresAt: row.expiresAt || addDays(row.createdAt, 3) } : {};
-    return { ...row, ...extra, memberName: this.member(row.memberId).name, title: book.title, bookPrice: book.price };
+    return { ...row, ...extra, memberName: this.s.members.find((m) => m.id === row.memberId)?.name || 'Anggota terhapus', title: book.title, bookPrice: book.price };
   }
 
   // FR-TGH-01
