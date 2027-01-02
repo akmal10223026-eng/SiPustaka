@@ -436,6 +436,11 @@ function createApp(product, { state, dbFile, today, sessionTtlMs = DEFAULT_SESSI
       log(user, 'reservasi', 'reservation', reservation.id, lib.book(body.bookId).title);
       return reservation;
     },
+    'POST /api/reservations/:id/fulfill': staff(({ id, user }) => {
+      const result = lib.fulfillReservation(id);
+      log(user, 'serahkan-reservasi', 'reservation', id, lib.book(result.loan.bookId).title);
+      return result;
+    }),
     'POST /api/reservations/:id/cancel': ({ req, id }) => {
       lib.need('reservasi');
       const user = auth(req, 'anggota');

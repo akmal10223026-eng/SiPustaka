@@ -608,7 +608,7 @@ async function circulationView() {
     el('div', { style: 'height:18px' }),
     has('reservasi') && el('div', { style: 'height:18px' }),
     has('reservasi') && sectionHead('Reservasi', `${reservations.filter((r) => r.status === 'active').length} antrean reservasi aktif.`),
-    has('reservasi') && table(['Anggota', 'Judul', 'Tanggal reservasi', 'Berlaku sampai', 'Status'], reservations.map((r) => [r.memberName, r.title, r.createdAt, r.expiresAt, r.status === 'active' ? badge('Aktif', 'warn') : r.status === 'cancelled' ? badge('Dibatalkan', 'info') : badge('Kedaluwarsa', 'bad')])),
+    has('reservasi') && table(['Anggota', 'Judul', 'Tanggal reservasi', 'Berlaku sampai', 'Status', 'Aksi'], reservations.map((r) => [r.memberName, r.title, r.createdAt, r.expiresAt, r.status === 'active' ? badge('Aktif', 'warn') : r.status === 'cancelled' ? badge('Dibatalkan', 'info') : badge('Kedaluwarsa', 'bad'), r.status === 'active' ? button('Serahkan buku', 'btn-primary btn-small', () => act(`reservations/${r.id}/fulfill`, {}, (result) => `Buku diserahkan. Jatuh tempo ${result.loan.dueAt}.`)) : '-'])),
     el('div', { style: 'height:18px' }),
     el('div', { className: 'panel' }, [
       el('h3', { text: 'Ganti kata sandi petugas' }),

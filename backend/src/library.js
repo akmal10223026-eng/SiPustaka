@@ -455,6 +455,16 @@ class Library {
     return r;
   }
 
+  fulfillReservation(id) {
+    const snapshot = this.snapshot();
+    this.need('reservasi');
+    const reservation = this.s.reservations.find((r) => r.id === id);
+    if (!reservation) throw new RuleError('Reservasi tidak ditemukan', 404);
+    if (this.reservationStatus(reservation) !== 'active') throw new RuleError('Reservasi sudah tidak aktif');
+    const loan = this.borrow({ memberId: reservation.memberId, bookId: reservation.bookId });
+    return { reservation: { ...reservation, status: 'fulfilled' }, loan };
+  }
+
   cancelReservation(id, memberId) {
     const snapshot = this.snapshot();
     this.need('reservasi');
